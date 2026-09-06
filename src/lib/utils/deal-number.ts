@@ -1,14 +1,15 @@
 /**
  * Deal Number Generator
- * Generates human-readable deal numbers like "DEALFLOW-001"
+ * Generates human-readable deal numbers like "LOTMERIT-001"
  */
 
-const DEAL_PREFIX = "DEALFLOW";
+const DEAL_PREFIX = "LOTMERIT";
+const LEGACY_DEAL_PREFIX = "DEALFLOW";
 
 /**
  * Format a numeric ID into a padded deal number
  * @param id - The numeric sequence ID (from database serial)
- * @returns Formatted deal number like "DEALFLOW-001"
+ * @returns Formatted deal number like "LOTMERIT-001"
  */
 export function formatDealNumber(id: number): string {
   const paddedNumber = id.toString().padStart(3, "0");
@@ -17,11 +18,11 @@ export function formatDealNumber(id: number): string {
 
 /**
  * Parse a deal number back to its numeric ID
- * @param dealNumber - The formatted deal number like "DEALFLOW-001"
+ * @param dealNumber - A current or historical formatted deal number
  * @returns The numeric ID or null if invalid
  */
 export function parseDealNumber(dealNumber: string): number | null {
-  const regex = new RegExp(`^${DEAL_PREFIX}-(\\d+)$`);
+  const regex = new RegExp(`^(?:${DEAL_PREFIX}|${LEGACY_DEAL_PREFIX})-(\\d+)$`);
   const match = dealNumber.match(regex);
   
   if (!match) {
