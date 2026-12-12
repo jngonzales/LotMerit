@@ -6,6 +6,8 @@ LotMerit brings six public real-estate calculators and a Supabase-backed workspa
 
 The calculators are available without signing in. The saved workspace uses Supabase Auth, Postgres, and row-level security. AI scoring, email, Stripe billing, CAPTCHA, and property or document integrations are optional and require separate provider configuration.
 
+**Inspect the access model:** [Organization-level deal policies](supabase/migrations/20250601_multi_tenancy.sql#L68-L84). The repository shows how access is defined; the public calculator demo does not exercise signed-in permissions.
+
 ## Try the public calculators
 
 Open [all calculators](https://real-estate-deal-platform.vercel.app/calculators), choose ARV, Repairs, MAO, ROI, Financing, or 1031, then adjust the assumptions and review the estimate. Results use entered or sample values; they are not live market data.
